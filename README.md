@@ -1,5 +1,3 @@
-# React + TypeScript + Vite
-
 # Task Manager
 
 Приложение для управления повседневными задачами, разработанное на React и TypeScript.
