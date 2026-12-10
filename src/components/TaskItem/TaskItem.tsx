@@ -62,7 +62,7 @@ const TaskItem = ({
                 onBlur={handleOnBlur}
             >
                 <input
-                    className={completed ? `${styles.taskInput} ${styles.taskInputCopmleted}` : styles.taskInput}
+                    className={completed ? `${styles.taskInput} ${styles.taskInputCompleted}` : styles.taskInput}
                     id={`change-task-title-${id}`}
                     type="text"
                     placeholder="изменить название задачи?"
@@ -73,17 +73,15 @@ const TaskItem = ({
                 />
 
                 <button
-                    className={styles.saveChangeBtn}
                     type="submit"
-                    title="Соханить изменения"
-                    aria-label="Соханить изменения"
+                    title="Сохранить изменения"
+                    aria-label="Сохранить изменения"
                     disabled={completed}
                 >
                     &#x2713;
                 </button>
 
                 <button
-                    className={styles.stopChangeBtn}
                     type="button"
                     title="Отменить изменения"
                     aria-label="Отменить изменения"
