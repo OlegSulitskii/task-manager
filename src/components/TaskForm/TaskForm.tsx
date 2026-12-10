@@ -1,4 +1,5 @@
 import { useState, type SubmitEvent } from "react";
+import styles from './TaskForm.module.scss';
 
 type TaskFormProps = {
     onAddTask: (title: string) => void;
@@ -21,15 +22,22 @@ const TaskForm = ({
     }
     
     return(
-        <form onSubmit={handleSubmit}>
+        <form
+            className={styles.form}
+            onSubmit={handleSubmit}
+        >
             <input
+                className={styles.input}
                 id="new-task-title"
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 aria-label="Название новой задачи"
             />
-            <button type="submit">
+            <button
+                className={styles.button}
+                type="submit"
+            >
                 Добавить задачу
             </button>
         </form>

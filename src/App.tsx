@@ -1,7 +1,9 @@
-import TaskForm from "./components/TaskForm";
-import TaskList from "./components/TaskList";
 import useTasks from "./hooks/useTasks";
 
+import TaskForm from "./components/TaskForm/TaskForm";
+import TaskList from "./components/TaskList/TaskList";
+
+import styles from './App.module.scss';
 
 function App() {
   const {
@@ -13,7 +15,7 @@ function App() {
   } = useTasks();
 
   return (
-    <>
+    <div className={styles.app}>
       <h1>Таск менеджер</h1>
       <TaskForm onAddTask={handleAddTask} />
       <TaskList
@@ -22,7 +24,7 @@ function App() {
         handleChangeStatus={handleChangeStatusTask}
         onChangeTitle={onChangeTitleTask}
       />
-    </>
+    </div>
   )
 }
 

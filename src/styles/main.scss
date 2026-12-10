@@ -1,0 +1,67 @@
+@use 'reset';
+@use 'index' as *;
+
+body {
+    background-color: $background-color;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body,
+input,
+button,
+h1,
+h2,
+h3,
+h4,
+ul,
+li {
+    margin: $margin-global;
+    padding: $padding-global;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: $header-color;
+    text-transform: uppercase;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+input {
+    padding: 0 10px;
+}
+
+input,
+button {
+    box-sizing: border-box;
+    border: none;
+    height: 30px;
+    border-radius: 5px;
+
+    &:disabled:hover {
+        opacity: 1;
+        cursor: no-drop;
+    }
+}
+
+input[type = 'checkbox'],
+button {
+    accent-color: $header-color;
+    cursor: pointer;
+    width: 30px;
+}
+
+button:hover {
+    opacity: 0.5;
+}
+
+[id = 'root'] {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+}
