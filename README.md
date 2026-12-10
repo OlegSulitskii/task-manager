@@ -1,75 +1,60 @@
 # React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Task Manager
 
-Currently, two official plugins are available:
+Приложение для управления повседневными задачами, разработанное на React и TypeScript.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Функциональность
 
-## React Compiler
+- Добавление и удаление задач.
+- Редактирование названий задач.
+- Отмена несохранённых изменений.
+- Изменение статуса выполнения задач.
+- Сохранение и восстановление данных через localStorage.
+- Базовая адаптация интерфейса под мобильные устройства.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Стек технологий
 
-## Expanding the ESLint configuration
+- React
+- TypeScript
+- SCSS Modules
+- Vite
+- ESLint
+- Git / GitHub
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Особенности реализации
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Компонентная архитектура.
+- Кастомный хук useTasks для управления состоянием и бизнес-логикой.
+- Типизация данных и пропсов компонентов.
+- Проверка структуры данных при восстановлении из localStorage.
+- Изолированные стили компонентов с использованием SCSS Modules.
+- Использование семантических HTML-элементов и ARIA-атрибутов.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Локальный запуск
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Клонировать репозиторий:
 
-```
+`git clone https://github.com/OlegSulitskii/task-manager.git`
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Перейти в директорию проекта:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+`cd task-manager`
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Установить зависимости:
 
-```
+`npm ci`
+
+Запустить сервер разработки:
+
+`npm run dev`
+
+## Сборка и проверка кода
+
+Production-сборка:
+
+`npm run build`
+
+Проверка кода через ESLint:
+
+`npm run lint`
