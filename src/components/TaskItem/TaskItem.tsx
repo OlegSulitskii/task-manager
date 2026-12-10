@@ -1,5 +1,8 @@
 import { useState, type FocusEvent, type SubmitEvent } from "react";
-import type { Task } from "../types/Task";
+import type { Task } from "../../types/Task";
+
+import styles from './TaskItem.module.scss';
+
 
 type TaskItemProps = {
     task: Task;
@@ -44,42 +47,59 @@ const TaskItem = ({
     }
 
     return(
-        <li>
+        <li className={styles.item}>
             <input
                 type="checkbox"
                 checked={completed}
                 onChange={() => handleChangeStatus(id)}
                 aria-label={`Задача "${title}" - ${completed ? '': 'не '}выполнена`}
+                title="Отметить статус задачи"
             />
 
             <form
+                className={styles.taskForm}
                 onSubmit={handleChangeTitle}
                 onBlur={handleOnBlur}
             >
                 <input
+                    className={completed ? `${styles.taskInput} ${styles.taskInputCompleted}` : styles.taskInput}
                     id={`change-task-title-${id}`}
                     type="text"
                     placeholder="изменить название задачи?"
                     value={value}
                     onChange={(e) => setValue(e.target.value)}
                     aria-label={`Изменить название задачи - "${title}"?`}
+                    disabled={completed}
                 />
 
-                <button type="submit">
-                    сохранить изменения
+                <button
+                    type="submit"
+                    title="Сохранить изменения"
+                    aria-label="Сохранить изменения"
+                    disabled={completed}
+                >
+                    &#x2713;
                 </button>
 
                 <button
                     type="button"
+                    title="Отменить изменения"
+                    aria-label="Отменить изменения"
                     onClick={handleStopChange}
+                    disabled={completed}
                 >
-                    отменить изменения
+                    &#x2298;
                 </button>
             </form>
             
 
-            <button onClick={() => handleDelete(id)}>
-                удалить задачу
+            <button
+            type="button"
+                className={styles.deleteBtn}
+                aria-label="Удалить задачу"
+                onClick={() => handleDelete(id)}
+            >
+                Удалить задачу
             </button>
         </li>
     );

@@ -1,5 +1,8 @@
-import type { Task } from "../types/Task";
-import TaskItem from "./TaskItem";
+import type { Task } from "../../types/Task";
+import TaskItem from "../TaskItem/TaskItem";
+
+import styles from './TaskList.module.scss';
+
 
 type TaskListProps = {
     tasks: Task[];
@@ -18,7 +21,7 @@ const TaskList = ({
 
     if (tasks.length > 0){
         return(
-            <ul>
+            <ul className={styles.list}>
                 {tasks.map(task =>
                     <TaskItem
                         key={task.id}
